@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mountimar – Discover the Great Outdoors</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mountimar-style.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="nav('home')">
+    <div class="logo-icon">⛰</div>
+    <span class="logo-text">Mountimar</span>
+  </div>
+  <nav>
+    <a id="nav-home" class="active" onclick="nav('home')">Home</a>
+    <a id="nav-shop" onclick="nav('shop')">Shop</a>
+    <a id="nav-blog" onclick="nav('blog')">Blog</a>
+    <a id="nav-about" onclick="nav('about')">About</a>
+    <a id="nav-contact" onclick="nav('contact')">Contact</a>
+    <a id="nav-wishlist" onclick="nav('wishlist')">Wishlist</a>
+    <a id="nav-cart" onclick="nav('cart')">Cart</a>
+    <a id="nav-checkout" onclick="nav('checkout')">Checkout</a>
+    <a id="nav-account" onclick="nav('account')">My Account</a>
+  </nav>
+  <div class="header-right">
+    <div class="search-wrap">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search gear..." oninput="doSearch()" onblur="setTimeout(()=>document.getElementById('srDrop').classList.remove('show'),200)">
+      </div>
+      <div class="sr-drop" id="srDrop"></div>
+    </div>
+    <button class="icon-btn" onclick="toggleCart()">🛒<span class="ibadge" id="cartBadge">0</span></button>
+    <button class="icon-btn" onclick="nav('wishlist')">♡<span class="ibadge" id="wishBadge">0</span></button>
+    <div id="headerAuth"><button class="btn-login" onclick="openAuth()">Log In</button></div>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══ HOME PAGE ══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-body">
+      <p class="hero-eyebrow">Outdoor Gear & Adventures</p>
+      <h1>Discover the Great Outdoors</h1>
+      <p>Find everything you need for your next adventure. Premium camping gear, rain jackets, tents, and trail essentials.</p>
+      <div class="hero-btns">
+        <button class="btn green" onclick="nav('shop')">Explore Now</button>
+        <button class="btn outline-w" onclick="nav('about')">Our Story</button>
+      </div>
+    </div>
+  </section>
+  <div class="promo-bar">🏕️ Exclusive Tent Sale — <span>Save 15% on All Tents</span> — Code: MOUNTIMAR15</div>
+  <section class="split">
+    <div class="split-img">
+      <img src="https://static.wixstatic.com/media/82fcd3_96d44a9d74054006a7b9ccd5fcec4637~mv2_d_4418_3073_s_4_2.jpg/v1/fill/w_980,h_980,al_c,q_85,enc_avif,quality_auto/82fcd3_96d44a9d74054006a7b9ccd5fcec4637~mv2_d_4418_3073_s_4_2.jpg" alt="">
+      <span class="stag">New Collection</span>
+    </div>
+    <div class="split-body">
+      <p class="sec-label">Latest Arrivals</p>
+      <h2 class="sec-title">Gear Up for Your Next Expedition</h2>
+      <p class="sec-sub">Discover our latest collection of outdoor gear, tested in the field and built for the elements.</p>
+      <button class="btn outline-d sm" style="margin-top:24px;width:fit-content" onclick="nav('shop')">Browse New Arrivals</button>
+    </div>
+  </section>
+  <section class="split rev">
+    <div class="split-body dk">
+      <p class="sec-label">Featured Deal</p>
+      <h2 class="sec-title">Camp Under the Starry Sky</h2>
+      <p class="sec-sub">Our biggest tent sale of the season. Save 15% on every tent in our collection.</p>
+      <button class="btn outline-w sm" style="margin-top:24px;width:fit-content" onclick="nav('shop')">Shop Tent Sale</button>
+    </div>
+    <div class="split-img">
+      <img src="https://static.wixstatic.com/media/82fcd3_f158f908b5da4ae1aaec990543c59c22~mv2_d_3861_2574_s_4_2.jpg/v1/fill/w_980,h_700,al_c,q_85,enc_avif,quality_auto/82fcd3_f158f908b5da4ae1aaec990543c59c22~mv2_d_3861_2574_s_4_2.jpg" alt="">
+    </div>
+  </section>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n">25</div><div class="stat-l">Rivers Revitalized</div></div>
+    <div class="stat"><div class="stat-n">24</div><div class="stat-l">Campaigns Launched</div></div>
+    <div class="stat"><div class="stat-n">1k+</div><div class="stat-l">Happy Adventurers</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Eco Commitment</div></div>
+  </div>
+  <section style="padding:68px 48px;background:var(--cream)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px">
+      <div><p class="sec-label">Our Selection</p><h2 class="sec-title">Top-Rated Gear</h2></div>
+      <button class="btn outline-d sm" onclick="nav('shop')">Shop All</button>
+    </div>
+    <div class="products-grid" id="homeFeatured"></div>
+  </section>
+  <section style="display:grid;grid-template-columns:1fr 1fr;background:var(--sand)">
+    <div style="position:relative;min-height:440px;overflow:hidden"><img src="https://static.wixstatic.com/media/82fcd3_2b738e7ad01043ec8d052042438ba82b~mv2_d_6000_4000_s_4_2.jpg/v1/fill/w_980,h_980,al_c,q_85,enc_avif,quality_auto/82fcd3_2b738e7ad01043ec8d052042438ba82b~mv2_d_6000_4000_s_4_2.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    <div style="padding:68px 60px;display:flex;flex-direction:column;justify-content:center">
+      <p class="sec-label">Sustainability</p>
+      <h2 class="sec-title">Our Eco-Friendly Initiative</h2>
+      <p class="sec-sub">At Mountimar, we're committed to reducing our environmental footprint using eco-friendly materials and sustainable operations.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px">
+        <div><div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--moss)">25</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--stone);margin-bottom:5px">Rivers Revitalized</div><p style="font-size:12px;color:var(--stone);line-height:1.6">Preserving natural habitats.</p></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--moss)">24</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--stone);margin-bottom:5px">Campaigns Launched</div><p style="font-size:12px;color:var(--stone);line-height:1.6">Supporting local communities.</p></div>
+      </div>
+      <button class="btn outline-d sm" style="margin-top:24px;width:fit-content" onclick="nav('about')">Learn More</button>
+    </div>
+  </section>
+  <section style="padding:60px 48px;background:#fff;text-align:center">
+    <p style="font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--moss);margin-bottom:5px">Follow Our Adventures</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:28px">#MountimarAdventures</h2>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px">
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/01.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/02.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/03.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/04.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/05.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+      <div style="position:relative;padding-top:100%;overflow:hidden"><img src="https://wixmp-19e700b7666f74a00729a0dd.wixmp.com/Instagram/CampingEquipment_Store_(Madagascar)/06.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.4s;cursor:pointer" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'"></div>
+    </div>
+  </section>
+  <footer>
+    <div class="foot-grid">
+      <div><div class="foot-logo">⛰ Mountimar</div><p class="foot-about">Your trusted partner for outdoor adventures. Quality gear, sustainable values, and a love for wild places.</p><div class="foot-contact">Manolo Fortich, Bukidnon, PH 8703<br>09876543211<br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee848f838b9d8c8b9c9a868381809a87838f9cae89838f8782c08d8183">[email&#160;protected]</a></div></div>
+      <div class="foot-col"><h4>Explore</h4><a onclick="nav('shop')">Shop</a><a onclick="nav('about')">About</a><a onclick="nav('blog')">Blog</a><a onclick="nav('contact')">Contact</a></div>
+      <div class="foot-col"><h4>Help</h4><a onclick="showToast('FAQ page coming soon!')">FAQ</a><a onclick="showToast('Shipping info coming soon!')">Shipping & Returns</a><a onclick="showToast('Store policy coming soon!')">Store Policy</a><a onclick="nav('contact')">Stockists</a></div>
+      <div class="foot-col"><h4>Socials</h4><a onclick="showToast('Opening Facebook...')">Facebook</a><a onclick="showToast('Opening X...')">X (Twitter)</a><a onclick="showToast('Opening Instagram...')">Instagram</a><a onclick="showToast('Opening Pinterest...')">Pinterest</a></div>
+      <div class="foot-col"><h4>Newsletter</h4><p style="font-size:11px;color:rgba(245,240,232,0.5);margin-bottom:12px;line-height:1.6">Get our news and updates.</p><div class="nl-form"><input type="email" class="nl-in" id="nlHome" placeholder="Your email"><button class="nl-btn" onclick="subscribe('nlHome')">Join</button></div></div>
+    </div>
+    <div class="foot-bottom"><span>©2026 by Mountimar. All rights reserved.</span><div class="foot-soc"><div class="fs">f</div><div class="fs">𝕏</div><div class="fs">ig</div><div class="fs">📌</div></div></div>
+  </footer>
+</div>
+
+<!-- ══ SHOP PAGE ══ -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <h1>Shop</h1>
+    <p style="font-size:13px;color:rgba(245,240,232,0.65);margin-top:6px">Find your perfect outdoor gear</p>
+    <div class="cat-tabs">
+      <div class="cat-tab active" onclick="filterCat('all',this)">All Products</div>
+      <div class="cat-tab" onclick="filterCat('jackets',this)">Rain Jackets</div>
+      <div class="cat-tab" onclick="filterCat('footwear',this)">Footwear</div>
+      <div class="cat-tab" onclick="filterCat('kitchen',this)">Kitchen</div>
+      <div class="cat-tab" onclick="filterCat('art',this)">Art & Prints</div>
+    </div>
+  </div>
+  <div class="shop-body">
+    <div class="shop-toolbar">
+      <span id="prodCount" style="font-size:13px;color:var(--stone)"></span>
+      <select onchange="sortProducts(this.value)">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="products-grid" id="shopGrid"></div>
+  </div>
+</div>
+
+<!-- ══ BLOG PAGE ══ -->
+<div class="page" id="page-blog">
+  <div class="blog-header"><h1>Trail Notes</h1><p style="color:rgba(245,240,232,0.65);margin-top:6px;font-size:14px">Adventures, gear reviews & outdoor stories</p></div>
+  <div class="blog-body">
+    <div class="blog-grid">
+      <div id="blogMain"></div>
+      <div>
+        <div class="sw"><p class="sw-title">Recent Posts</p><div id="recentPosts"></div></div>
+        <div class="sw"><p class="sw-title">Categories</p><div class="tags"><span class="tag" onclick="showToast('Filtering: Gear Reviews')">Gear Reviews</span><span class="tag" onclick="showToast('Filtering: Camping Tips')">Camping Tips</span><span class="tag" onclick="showToast('Filtering: Trail Stories')">Trail Stories</span><span class="tag" onclick="showToast('Filtering: Sustainability')">Sustainability</span><span class="tag" onclick="showToast('Filtering: Photography')">Photography</span></div></div>
+        <div class="sw"><p class="sw-title">Newsletter</p><p style="font-size:12px;color:var(--stone);line-height:1.6;margin-bottom:12px">Get the latest posts in your inbox.</p><div class="nl-form"><input type="email" class="nl-in" id="nlBlog" placeholder="Your email" style="border:1px solid var(--sand);color:var(--forest);background:#fff"><button class="nl-btn" onclick="subscribe('nlBlog')">Join</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT PAGE ══ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-text">
+      <h1>We Live for the Outdoors</h1>
+      <p>Mountimar was born from a passion for adventure and a deep respect for nature. Based in Bukidnon, Philippines, we supply quality outdoor gear for every kind of explorer.</p>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-grid">
+      <img src="https://static.wixstatic.com/media/82fcd3_2740861c485d420c865a8738236a50d9~mv2_d_4804_3203_s_4_2.jpg/v1/fill/w_980,h_654,al_c,q_85,enc_avif,quality_auto/82fcd3_2740861c485d420c865a8738236a50d9~mv2_d_4804_3203_s_4_2.jpg" alt="Our Story" style="border-radius:4px;width:100%;display:block;box-shadow:0 20px 60px rgba(26,46,26,0.18)">
+      <div>
+        <p class="sec-label">Our Story</p>
+        <h2 class="sec-title">From Local Trails to Global Adventures</h2>
+        <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-bottom:14px">Founded in 2019, Mountimar started as a small outdoor supply shop in Manolo Fortich. We've grown into a trusted destination for adventurers across the Philippines and beyond.</p>
+        <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-bottom:14px">Every product we carry has been tested in the field — from misty mountain trails to tropical river crossings.</p>
+        <p style="font-size:13px;color:var(--stone);line-height:1.8">We believe adventure should be accessible to everyone, and that exploring responsibly means protecting the natural world we love.</p>
+        <button class="btn green sm" style="margin-top:24px" onclick="nav('contact')">Get in Touch</button>
+      </div>
+    </div>
+    <div class="stats-row" style="border-radius:4px;overflow:hidden">
+      <div class="stat"><div class="stat-n">25</div><div class="stat-l">Rivers Revitalized</div></div>
+      <div class="stat"><div class="stat-n">24</div><div class="stat-l">Campaigns</div></div>
+      <div class="stat"><div class="stat-n">5yrs</div><div class="stat-l">In Business</div></div>
+      <div class="stat"><div class="stat-n">1k+</div><div class="stat-l">Customers</div></div>
+    </div>
+  </div>
+  <div class="team-section">
+    <div><p class="sec-label">The Team</p><h2 class="sec-title">Meet the People Behind Mountimar</h2></div>
+    <div class="team-grid">
+      <div class="team-card"><img src="https://static.wixstatic.com/media/82fcd3_f12b9b8f071d4189acb99204bb4096b1~mv2_d_4150_3744_s_4_2.jpg/v1/fill/w_980,h_884,al_c,q_85,enc_avif,quality_auto/82fcd3_f12b9b8f071d4189acb99204bb4096b1~mv2_d_4150_3744_s_4_2.jpg" class="team-img" alt=""><div class="team-info"><p class="team-name">James Berth Montimar</p><p class="team-role">Founder & CEO</p></div></div>
+      <div class="team-card"><img src="https://static.wixstatic.com/media/82fcd3_d88b234e84db4d85bef07af23ec06ab0~mv2_d_4150_3744_s_4_2.jpg/v1/fill/w_980,h_884,al_c,q_85,enc_avif,quality_auto/82fcd3_d88b234e84db4d85bef07af23ec06ab0~mv2_d_4150_3744_s_4_2.jpg" class="team-img" alt=""><div class="team-info"><p class="team-name">Maria Santos</p><p class="team-role">Head of Gear Curation</p></div></div>
+      <div class="team-card"><img src="https://static.wixstatic.com/media/82fcd3_2b738e7ad01043ec8d052042438ba82b~mv2_d_6000_4000_s_4_2.jpg/v1/fill/w_980,h_654,al_c,q_85,enc_avif,quality_auto/82fcd3_2b738e7ad01043ec8d052042438ba82b~mv2_d_6000_4000_s_4_2.jpg" class="team-img" alt=""><div class="team-info"><p class="team-name">Rico Dela Cruz</p><p class="team-role">Sustainability Lead</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT PAGE ══ -->
+<div class="page" id="page-contact">
+  <div class="contact-header"><h1>Get in Touch</h1><p style="font-size:13px;color:rgba(245,240,232,0.65);margin-top:6px">We'd love to hear from you</p></div>
+  <div class="contact-body">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);margin-bottom:20px">Contact Information</h3>
+      <div class="contact-item"><span class="c-icon">📍</span><div><p class="c-label">Address</p><p class="c-val">Manolo Fortich, Bukidnon<br>Philippines 8703</p></div></div>
+      <div class="contact-item"><span class="c-icon">📞</span><div><p class="c-label">Phone</p><p class="c-val">09876543211</p></div></div>
+      <div class="contact-item"><span class="c-icon">✉️</span><div><p class="c-label">Email</p><p class="c-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7c161d11190f1e190e08141113120815111d0e3c1b111d1510521f1311">[email&#160;protected]</a></p></div></div>
+      <div class="contact-item"><span class="c-icon">🕐</span><div><p class="c-label">Hours</p><p class="c-val">Mon–Fri: 9am–6pm<br>Sat: 9am–4pm<br>Sun: Closed</p></div></div>
+      <div class="map-ph">📍 Manolo Fortich, Bukidnon</div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Send Us a Message</h3>
+      <div class="form-group" id="cf-name"><label>Full Name</label><input type="text" id="cfName" placeholder="Juan Dela Cruz"><span class="err">Name is required</span></div>
+      <div class="form-group" id="cf-email"><label>Email Address</label><input type="email" id="cfEmail" placeholder="juan@email.com"><span class="err">Valid email required</span></div>
+      <div class="form-group"><label>Subject</label><select id="cfSubject"><option>Order Inquiry</option><option>Product Question</option><option>Returns & Refunds</option><option>Partnership</option><option>Other</option></select></div>
+      <div class="form-group" id="cf-msg"><label>Message</label><textarea id="cfMsg" placeholder="How can we help you?"></textarea><span class="err">Message is required</span></div>
+      <button class="btn green" style="width:100%;display:block;padding:15px" onclick="sendContact()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WISHLIST PAGE ══ -->
+<div class="page" id="page-wishlist">
+  <div class="wishlist-body">
+    <h1>My Wishlist ♡</h1>
+    <p style="color:var(--stone);margin-bottom:28px">Items you've saved for later</p>
+    <div class="products-grid" id="wishGrid"></div>
+    <div id="wishEmpty" style="display:none;text-align:center;padding:60px;color:var(--stone)">
+      <div style="font-size:52px;margin-bottom:14px">♡</div>
+      <p style="font-size:15px;margin-bottom:20px">Your wishlist is empty.</p>
+      <button class="btn green sm" onclick="nav('shop')">Browse Shop</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CART PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-cart">
+  <div style="background:var(--forest);padding:36px 60px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.4);margin-bottom:8px">Home <span style="color:var(--sage)">/ Cart</span></div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--cream)">Shopping Cart</h1>
+  </div>
+  <div style="padding:36px 60px;display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start">
+    <!-- Left: cart table -->
+    <div>
+      <!-- Empty state -->
+      <div id="cartPageEmpty" style="display:none;text-align:center;padding:60px 24px;background:#fff;border-radius:4px;box-shadow:0 4px 20px rgba(26,46,26,.06)">
+        <div style="font-size:56px;margin-bottom:16px">🛒</div>
+        <p style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--forest);margin-bottom:8px">Your cart is empty</p>
+        <p style="font-size:13px;color:var(--stone);margin-bottom:24px">Looks like you haven't added any gear yet.</p>
+        <button class="btn green sm" onclick="nav('shop')">Browse Shop</button>
+      </div>
+      <!-- Cart table -->
+      <div style="background:#fff;border-radius:4px;box-shadow:0 4px 20px rgba(26,46,26,.06);overflow:hidden">
+        <table id="cartPageTable" style="width:100%;border-collapse:collapse;display:none">
+          <thead>
+            <tr style="background:var(--forest)">
+              <th style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.6);padding:13px 20px;text-align:left">Product</th>
+              <th style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.6);padding:13px 12px;text-align:left">Price</th>
+              <th style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.6);padding:13px 12px;text-align:left">Qty</th>
+              <th style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.6);padding:13px 12px;text-align:left">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="cartPageRows"></tbody>
+        </table>
+      </div>
+      <!-- Coupon row -->
+      <div id="cartCouponRow" style="display:none;background:#fff;border-radius:4px;padding:16px 20px;margin-top:14px;box-shadow:0 4px 20px rgba(26,46,26,.06);flex-wrap:wrap;gap:10px;align-items:center">
+        <input id="couponInput" type="text" placeholder="Coupon code (try SAVE10, MOUNTIMAR15, FREESHIP)" style="flex:1;min-width:200px;padding:10px 13px;border:1.5px solid var(--sand);border-radius:3px;font-family:'Barlow',sans-serif;font-size:13px;color:var(--forest);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--moss)'" onblur="this.style.borderColor='var(--sand)'">
+        <button class="btn outline-d sm" onclick="applyCoupon()">Apply Coupon</button>
+        <div id="cartCouponTag" style="display:none;align-items:center;gap:6px;background:rgba(139,111,71,.1);color:var(--bark);font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:3px">
+          🏷 <span id="couponTagLabel"></span>
+          <button onclick="removeCoupon()" style="background:none;border:none;cursor:pointer;color:var(--bark);font-size:14px;line-height:1;margin-left:2px">×</button>
+        </div>
+      </div>
+      <!-- Continue shopping -->
+      <div style="margin-top:14px">
+        <button class="btn outline-d sm" onclick="nav('shop')">← Continue Shopping</button>
+      </div>
+    </div>
+    <!-- Right: order summary -->
+    <div style="background:#fff;border-radius:4px;padding:24px;box-shadow:0 4px 20px rgba(26,46,26,.06);position:sticky;top:84px">
+      <h3 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--forest);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--sand)">Order Summary</h3>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--sand);font-size:13px">
+        <span style="color:var(--stone)">Subtotal</span>
+        <strong id="cartSubtotal" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--forest)">₱0.00</strong>
+      </div>
+      <div id="cartDiscountRow" style="display:none;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--sand);font-size:13px">
+        <span style="color:var(--stone)">Discount</span>
+        <strong id="cartDiscount" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--red)">-₱0.00</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--sand);font-size:13px">
+        <span style="color:var(--stone)">Shipping</span>
+        <div style="display:flex;align-items:center;gap:7px">
+          <strong id="cartShipping" style="font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--forest)">₱99.00</strong>
+          <span id="cartShipBadge" style="display:none;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:rgba(74,103,65,.1);color:var(--moss);padding:2px 6px;border-radius:2px">FREE</span>
+        </div>
+      </div>
+      <p style="font-size:10px;color:var(--stone);margin:6px 0 12px;line-height:1.5">🚚 Free shipping on orders ₱1,000+</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:2px solid var(--sand);margin-top:4px">
+        <span style="font-size:15px;font-weight:600;color:var(--forest)">Total</span>
+        <strong id="cartTotal" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;color:var(--moss)">₱0.00</strong>
+      </div>
+      <button class="btn green block" onclick="nav('checkout')" style="margin-top:4px">Proceed to Checkout →</button>
+      <p style="text-align:center;font-size:10px;color:var(--stone);margin-top:10px">🔒 Secure & encrypted checkout</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="page" id="page-checkout">
+  <div style="background:var(--forest);padding:36px 60px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.4);margin-bottom:8px">Home <span style="color:var(--sage)">/ Checkout</span></div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--cream)">Checkout</h1>
+  </div>
+  <!-- Step Indicator -->
+  <div class="co-page-steps" id="coPageSteps">
+    <div class="cps-step active" id="cps1"><div class="cps-n">1</div>Contact & Shipping</div>
+    <div class="cps-sep"></div>
+    <div class="cps-step" id="cps2"><div class="cps-n">2</div>Payment</div>
+    <div class="cps-sep"></div>
+    <div class="cps-step" id="cps3"><div class="cps-n">3</div>Review</div>
+  </div>
+  <!-- Empty State -->
+  <div id="coPageEmpty" class="co-empty" style="display:none">
+    <div class="big">🛒</div>
+    <p style="font-size:15px;margin-bottom:20px">Your cart is empty — add some gear first!</p>
+    <button class="btn green sm" onclick="nav('shop')">Browse Shop</button>
+  </div>
+  <!-- Success Screen -->
+  <div id="coPageSuc" style="display:none">
+    <div class="co-suc-wrap">
+      <div class="suc-icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for shopping with Mountimar.</p>
+      <p>A confirmation email has been sent to your address.</p>
+      <div class="co-ord-num" id="coPageOrdNo">MNT-000000</div>
+      <br><br>
+      <button class="btn green sm" onclick="coPageFinish()">Continue Shopping</button>
+    </div>
+  </div>
+  <!-- Main checkout layout -->
+  <div class="co-page-body" id="coPageMain">
+    <!-- Left: form steps -->
+    <div>
+      <!-- STEP 1: Contact & Shipping -->
+      <div class="co-step-panel active" id="coPS1">
+        <div class="co-form-card">
+          <h3>Contact Information</h3>
+          <div class="co-2col">
+            <div class="co-fg" id="cpfg-fn"><label>First Name</label><input id="cpFn" placeholder="Juan"><span class="co-err">Required</span></div>
+            <div class="co-fg" id="cpfg-ln"><label>Last Name</label><input id="cpLn" placeholder="Dela Cruz"><span class="co-err">Required</span></div>
+          </div>
+          <div class="co-fg" id="cpfg-em"><label>Email Address</label><input type="email" id="cpEm" placeholder="juan@email.com"><span class="co-err">Valid email required</span></div>
+          <div class="co-fg" id="cpfg-ph"><label>Phone Number</label><input type="tel" id="cpPh" placeholder="09XX XXX XXXX"><span class="co-err">Required</span></div>
+          <hr class="co-hr">
+          <p class="co-sect">Shipping Address</p>
+          <div class="co-fg" id="cpfg-ad"><label>Street Address</label><input id="cpAd" placeholder="123 Rizal Street"><span class="co-err">Required</span></div>
+          <div class="co-2col">
+            <div class="co-fg" id="cpfg-ci"><label>City / Municipality</label><input id="cpCi" placeholder="Manolo Fortich"><span class="co-err">Required</span></div>
+            <div class="co-fg" id="cpfg-pr"><label>Province</label><input id="cpPr" placeholder="Bukidnon"><span class="co-err">Required</span></div>
+          </div>
+          <div class="co-2col">
+            <div class="co-fg" id="cpfg-zp"><label>ZIP Code</label><input id="cpZp" placeholder="8703"><span class="co-err">Required</span></div>
+            <div class="co-fg"><label>Country</label><select id="cpCo"><option>Philippines</option><option>United States</option><option>Singapore</option><option>Australia</option><option>Canada</option></select></div>
+          </div>
+          <div class="co-step-nav">
+            <button class="btn outline-d sm" onclick="nav('shop')">← Back to Shop</button>
+            <button class="btn green sm" onclick="coPageNext(2)">Continue to Payment →</button>
+          </div>
+        </div>
+      </div>
+      <!-- STEP 2: Payment -->
+      <div class="co-step-panel" id="coPS2">
+        <div class="co-form-card">
+          <h3>Payment Method</h3>
+          <div class="co-pay-opts">
+            <div class="co-pay-opt sel" id="cpp-card" onclick="coPageSelPay('card')"><div class="co-pay-icon">💳</div><div class="co-pay-lbl">Card</div></div>
+            <div class="co-pay-opt" id="cpp-gcash" onclick="coPageSelPay('gcash')"><div class="co-pay-icon">📱</div><div class="co-pay-lbl">GCash</div></div>
+            <div class="co-pay-opt" id="cpp-cod" onclick="coPageSelPay('cod')"><div class="co-pay-icon">💵</div><div class="co-pay-lbl">Cash on Delivery</div></div>
+          </div>
+          <div id="cpCardF">
+            <div class="co-fg" id="cpfg-cn"><label>Name on Card</label><input id="cpCN" placeholder="Juan Dela Cruz"><span class="co-err">Required</span></div>
+            <div class="co-fg" id="cpfg-cnum"><label>Card Number</label><input id="cpNum" placeholder="1234 5678 9012 3456" maxlength="19"><span class="co-err">Enter a valid card number</span></div>
+            <div class="co-2col">
+              <div class="co-fg" id="cpfg-exp"><label>Expiry (MM / YY)</label><input id="cpExp" placeholder="MM / YY" maxlength="7"><span class="co-err">Required</span></div>
+              <div class="co-fg" id="cpfg-cvv"><label>CVV</label><input id="cpCvv" placeholder="•••" maxlength="4"><span class="co-err">Required</span></div>
+            </div>
+          </div>
+          <div id="cpGcashF" style="display:none">
+            <div class="co-pay-info">📱 Send payment to GCash number <strong>09XX-XXX-XXXX</strong>. Use your order number as reference. Screenshot your receipt and email it to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d8b2b9b5bdabbabdaaacb0b5b7b6acb1b5b9aa98bfb5b9b1b4f6bbb7b5">[email&#160;protected]</a>.</div>
+          </div>
+          <div id="cpCodF" style="display:none">
+            <div class="co-pay-info">💵 Pay in cash when your order is delivered. Our rider will collect the exact amount. Available within Bukidnon and nearby areas.</div>
+          </div>
+          <div class="co-step-nav">
+            <button class="btn outline-d sm" onclick="coPageStep(1)">← Back</button>
+            <button class="btn green sm" onclick="coPageNext(3)">Review Order →</button>
+          </div>
+        </div>
+      </div>
+      <!-- STEP 3: Review & Place -->
+      <div class="co-step-panel" id="coPS3">
+        <div class="co-form-card">
+          <h3>Review Your Order</h3>
+          <div id="cpReview"></div>
+          <div class="co-step-nav">
+            <button class="btn outline-d sm" onclick="coPageStep(2)">← Back</button>
+            <button class="btn green sm" id="cpPlaceBtn" onclick="coPagePlace()">Place Order ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: Order Summary sidebar -->
+    <div class="co-order-side">
+      <h3>Order Summary</h3>
+      <div id="cpSideItems"></div>
+      <div class="co-side-totals" id="cpSideTotals"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MY ACCOUNT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-account">
+  <div style="background:var(--forest);padding:36px 60px">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.4);margin-bottom:8px">Home <span style="color:var(--sage)">/ My Account</span></div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--cream)">My Account</h1>
+  </div>
+  <!-- Logged-out gate -->
+  <div id="acctGate" style="display:none;text-align:center;padding:64px 24px">
+    <div style="font-size:52px;margin-bottom:16px">🔒</div>
+    <p style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--forest);margin-bottom:8px">Please log in to view your account</p>
+    <p style="font-size:13px;color:var(--stone);margin-bottom:24px">Access your orders, addresses, and saved items.</p>
+    <button class="btn green sm" onclick="openAuth()">Log In / Register</button>
+  </div>
+  <!-- Account layout (shown when logged in) -->
+  <div class="acct-layout" id="acctMain">
+    <!-- Sidebar -->
+    <div class="acct-sidebar">
+      <div class="acct-profile-hdr">
+        <div class="acct-avatar" id="acctAvatarLetter">J</div>
+        <div class="acct-uname" id="acctDisplayName">Guest User</div>
+        <div class="acct-uemail" id="acctDisplayEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="563123332522163b392338223f3b37247835393b">[email&#160;protected]</a></div>
+      </div>
+      <div class="acct-menu">
+        <div class="acct-menu-item active" id="ami-dashboard" onclick="acctPanel('dashboard')"><span class="mi">📊</span> Dashboard</div>
+        <div class="acct-menu-item" id="ami-orders" onclick="acctPanel('orders')"><span class="mi">📦</span> My Orders</div>
+        <div class="acct-menu-item" id="ami-wishlist" onclick="acctPanel('wishlist')"><span class="mi">♡</span> Wishlist</div>
+        <div class="acct-menu-item" id="ami-addresses" onclick="acctPanel('addresses')"><span class="mi">📍</span> Addresses</div>
+        <div class="acct-menu-item" id="ami-profile" onclick="acctPanel('profile')"><span class="mi">👤</span> Profile</div>
+        <div class="acct-menu-item" style="border-top:1px solid var(--sand);margin-top:6px;padding-top:6px" onclick="acctLogout()"><span class="mi">🚪</span> Log Out</div>
+      </div>
+    </div>
+    <!-- Main content -->
+    <div>
+      <!-- Dashboard -->
+      <div class="acct-panel active" id="ap-dashboard">
+        <div class="dash-stats">
+          <div class="dash-stat"><div class="dash-n" id="dOrders">3</div><div class="dash-l">Orders</div></div>
+          <div class="dash-stat"><div class="dash-n" id="dWish">0</div><div class="dash-l">Wishlist</div></div>
+          <div class="dash-stat"><div class="dash-n">⭐ 5.0</div><div class="dash-l">Rating</div></div>
+        </div>
+        <div class="acct-card">
+          <h3>Recent Orders</h3>
+          <table class="acct-orders-tbl">
+            <thead><tr><th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="dashRecentOrders">
+              <tr><td>MNT-849201</td><td>Mar 10, 2026</td><td>Arcteryx Jacket × 1</td><td>₱1,790.00</td><td><span class="ostatus s-shipped">Shipped</span></td></tr>
+              <tr><td>MNT-773540</td><td>Feb 28, 2026</td><td>Trail Blazer Shoe × 2</td><td>₱270.00</td><td><span class="ostatus s-completed">Completed</span></td></tr>
+              <tr><td>MNT-651022</td><td>Jan 15, 2026</td><td>Smart Blender × 1</td><td>₱194.00</td><td><span class="ostatus s-completed">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="acct-card">
+          <h3>Quick Actions</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn outline-d sm" onclick="nav('shop')">Continue Shopping</button>
+            <button class="btn outline-d sm" onclick="acctPanel('orders')">View All Orders</button>
+            <button class="btn outline-d sm" onclick="acctPanel('addresses')">Manage Addresses</button>
+          </div>
+        </div>
+      </div>
+      <!-- Orders -->
+      <div class="acct-panel" id="ap-orders">
+        <div class="acct-card">
+          <h3>Order History</h3>
+          <table class="acct-orders-tbl">
+            <thead><tr><th>Order #</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="acctOrdersBody">
+              <tr><td>MNT-849201</td><td>Mar 10, 2026</td><td>Arcteryx Jacket × 1</td><td>₱1,790.00</td><td><span class="ostatus s-shipped">Shipped</span></td><td><button class="btn green sm" onclick="showToast('Tracking: PHL-20260310-849201')">Track</button></td></tr>
+              <tr><td>MNT-773540</td><td>Feb 28, 2026</td><td>Trail Blazer Shoe × 2</td><td>₱270.00</td><td><span class="ostatus s-completed">Completed</span></td><td><button class="btn outline-d sm" onclick="showToast('Invoice sent to your email!')">Invoice</button></td></tr>
+              <tr><td>MNT-651022</td><td>Jan 15, 2026</td><td>Smart Blender × 1</td><td>₱194.00</td><td><span class="ostatus s-completed">Completed</span></td><td><button class="btn outline-d sm" onclick="showToast('Invoice sent to your email!')">Invoice</button></td></tr>
+              <tr><td>MNT-502918</td><td>Dec 5, 2025</td><td>Electric Kettle × 1</td><td>₱154.00</td><td><span class="ostatus s-completed">Completed</span></td><td><button class="btn outline-d sm" onclick="showToast('Invoice sent to your email!')">Invoice</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Wishlist -->
+      <div class="acct-panel" id="ap-wishlist">
+        <div class="acct-card">
+          <h3>Saved Items</h3>
+          <div class="acct-wish-grid" id="acctWishGrid"></div>
+          <div id="acctWishEmpty" class="acct-empty" style="display:none">
+            <div class="big">♡</div>
+            <p style="font-size:14px;margin-bottom:18px">You haven't saved any items yet.</p>
+            <button class="btn green sm" onclick="nav('shop')">Browse Shop</button>
+          </div>
+        </div>
+      </div>
+      <!-- Addresses -->
+      <div class="acct-panel" id="ap-addresses">
+        <div class="acct-card">
+          <h3>Saved Addresses</h3>
+          <div class="addr-grid">
+            <div class="addr-card">
+              <h4>🏠 Default Shipping</h4>
+              <button class="addr-edit-btn" onclick="showToast('Address editor coming soon!')">Edit</button>
+              <p id="addrShipping">No address saved yet.<br>Add one below.</p>
+              <br><button class="btn outline-d sm" style="margin-top:6px" onclick="showToast('Address form coming soon!')">+ Add Address</button>
+            </div>
+            <div class="addr-card">
+              <h4>🏢 Billing Address</h4>
+              <button class="addr-edit-btn" onclick="showToast('Address editor coming soon!')">Edit</button>
+              <p>Same as shipping address</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Profile -->
+      <div class="acct-panel" id="ap-profile">
+        <div class="acct-card">
+          <h3>Account Details</h3>
+          <div class="prof-2col">
+            <div class="co-fg"><label>First Name</label><input id="profFn" placeholder="Juan"></div>
+            <div class="co-fg"><label>Last Name</label><input id="profLn" placeholder="Dela Cruz"></div>
+          </div>
+          <div class="co-fg"><label>Email Address</label><input type="email" id="profEm" placeholder="juan@email.com"></div>
+          <div class="co-fg"><label>Phone Number</label><input type="tel" id="profPh" placeholder="09XX XXX XXXX"></div>
+          <hr style="border:none;border-top:1px solid var(--sand);margin:18px 0">
+          <p style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--moss);margin-bottom:13px">Change Password</p>
+          <div class="co-fg"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+          <div class="prof-2col">
+            <div class="co-fg"><label>New Password</label><input type="password" placeholder="••••••••"></div>
+            <div class="co-fg"><label>Confirm Password</label><input type="password" placeholder="••••••••"></div>
+          </div>
+          <button class="btn green sm" onclick="saveProfile()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cart-ov" id="cartOv" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cd-head"><h3>🛒 Your Cart</h3><button class="close-x" onclick="toggleCart()">✕</button></div>
+  <div class="cd-items" id="cdItems"></div>
+  <div class="cd-foot" id="cdFoot" style="display:none">
+    <div class="cd-sub"><span>Subtotal</span><strong id="cdTotal">₱0</strong></div>
+    <p class="cd-note">🚚 Free shipping on orders over ₱1,000</p>
+    <button class="btn-co" onclick="openCheckout()">Proceed to Checkout →</button>
+    <button class="btn-cs" onclick="toggleCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ══ PRODUCT DETAIL MODAL ══ -->
+<div class="modal-ov" id="prodModalOv" onclick="if(event.target===this)closeProdModal()">
+  <div class="prod-modal">
+    <div class="pm-img" id="pmImg"></div>
+    <div class="pm-body" id="pmBody"></div>
+  </div>
+</div>
+
+<!-- ══ CHECKOUT MODAL ══ -->
+<div class="co-ov" id="coOv">
+  <div class="co-modal" id="coModal">
+    <div class="co-head">
+      <h2>Checkout</h2>
+      <div class="co-steps"><div class="s-dot active" id="sd1">1</div><span class="s-sep">›</span><div class="s-dot" id="sd2">2</div><span class="s-sep">›</span><div class="s-dot" id="sd3">3</div></div>
+      <button class="close-x" onclick="closeCheckout()">✕</button>
+    </div>
+    <!-- Step 1: Contact & Shipping -->
+    <div class="co-body" id="coS1">
+      <p class="f-sect">Contact Information</p>
+      <div class="f-row">
+        <div class="form-group" id="fg-fn"><label>First Name</label><input id="coFn" placeholder="Juan"><span class="err">Required</span></div>
+        <div class="form-group" id="fg-ln"><label>Last Name</label><input id="coLn" placeholder="Dela Cruz"><span class="err">Required</span></div>
+      </div>
+      <div class="form-group" id="fg-em"><label>Email</label><input type="email" id="coEm" placeholder="juan@email.com"><span class="err">Valid email required</span></div>
+      <div class="form-group" id="fg-ph"><label>Phone</label><input type="tel" id="coPh" placeholder="09XX XXX XXXX"><span class="err">Required</span></div>
+      <hr class="f-hr">
+      <p class="f-sect">Shipping Address</p>
+      <div class="form-group" id="fg-ad"><label>Street Address</label><input id="coAd" placeholder="123 Rizal St."><span class="err">Required</span></div>
+      <div class="f-row">
+        <div class="form-group" id="fg-ci"><label>City</label><input id="coCi" placeholder="Manolo Fortich"><span class="err">Required</span></div>
+        <div class="form-group" id="fg-pr"><label>Province</label><input id="coPr" placeholder="Bukidnon"><span class="err">Required</span></div>
+      </div>
+      <div class="f-row">
+        <div class="form-group" id="fg-zp"><label>ZIP Code</label><input id="coZp" placeholder="8703"><span class="err">Required</span></div>
+        <div class="form-group"><label>Country</label><select id="coCo"><option>Philippines</option><option>United States</option><option>Singapore</option><option>Australia</option></select></div>
+      </div>
+      <div class="co-foot"><button class="btn-bk" onclick="closeCheckout()">Cancel</button><button class="btn-nx" onclick="coNext(2)">Continue to Payment →</button></div>
+    </div>
+    <!-- Step 2: Payment -->
+    <div class="co-body" id="coS2" style="display:none">
+      <p class="f-sect">Order Summary</p>
+      <div class="ord-sum" id="coSum"></div>
+      <hr class="f-hr">
+      <p class="f-sect">Payment Method</p>
+      <div class="pay-opts">
+        <div class="pay-opt sel" id="po-card" onclick="selPay('card')"><div class="pay-opt-icon">💳</div><div class="pay-opt-lbl">Card</div></div>
+        <div class="pay-opt" id="po-gcash" onclick="selPay('gcash')"><div class="pay-opt-icon">📱</div><div class="pay-opt-lbl">GCash</div></div>
+        <div class="pay-opt" id="po-cod" onclick="selPay('cod')"><div class="pay-opt-icon">💵</div><div class="pay-opt-lbl">COD</div></div>
+      </div>
+      <div id="cardF">
+        <div class="form-group" id="fg-cn"><label>Name on Card</label><input id="coCN" placeholder="Juan Dela Cruz"><span class="err">Required</span></div>
+        <div class="form-group" id="fg-cnum"><label>Card Number</label><input id="coNum" placeholder="1234 5678 9012 3456" maxlength="19"><span class="err">Valid card number required</span></div>
+        <div class="f-row">
+          <div class="form-group" id="fg-exp"><label>Expiry</label><input id="coExp" placeholder="MM / YY" maxlength="7"><span class="err">Required</span></div>
+          <div class="form-group" id="fg-cvv"><label>CVV</label><input id="coCvv" placeholder="•••" maxlength="4"><span class="err">Required</span></div>
+        </div>
+      </div>
+      <div id="gcashF" style="display:none" class="pay-info">📱 <strong>GCash:</strong> Send payment to <strong>09876543211</strong> (James Berth Montimar). You'll receive a confirmation SMS after your order.</div>
+      <div id="codF" style="display:none" class="pay-info">💵 <strong>Cash on Delivery:</strong> Pay when your order arrives. Please prepare the exact amount. Available within Bukidnon and nearby provinces.</div>
+      <div class="co-foot"><button class="btn-bk" onclick="coNext(1)">← Back</button><button class="btn-nx" onclick="coNext(3)">Review Order →</button></div>
+    </div>
+    <!-- Step 3: Review -->
+    <div class="co-body" id="coS3" style="display:none">
+      <p class="f-sect">Review & Confirm</p>
+      <div id="coReview"></div>
+      <div class="co-foot" style="margin-top:18px"><button class="btn-bk" onclick="coNext(2)">← Back</button><button class="btn-nx" id="placeBtn" onclick="placeOrder()">✓ Place Order</button></div>
+    </div>
+    <!-- Success -->
+    <div class="suc-screen" id="coSuc" style="display:none">
+      <div class="suc-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you! Confirmation has been sent to your email.</p>
+      <div class="ord-no" id="coOrdNo">MNT-000000</div>
+      <p style="font-size:12px">Estimated delivery: 3–7 business days.</p>
+      <button class="btn-nx" style="margin-top:22px" onclick="finishOrder()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div class="auth-ov" id="authOv" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-modal">
+    <div class="auth-head"><h2>Welcome to Mountimar</h2><button class="close-x" onclick="closeAuth()">✕</button></div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="authTab('login')">Log In</div>
+      <div class="auth-tab" onclick="authTab('register')">Create Account</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-panel active" id="loginPanel">
+        <div class="form-group"><label>Email</label><input type="email" id="liEm" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="liPw" placeholder="••••••••"></div>
+        <button class="btn green" style="width:100%;display:block;padding:13px" onclick="doLogin()">Log In</button>
+        <div class="auth-sep"><span>or</span></div>
+        <button class="social-btn" onclick="socialLogin('Google')">🔵 Continue with Google</button>
+        <button class="social-btn" onclick="socialLogin('Facebook')">🔷 Continue with Facebook</button>
+        <p class="auth-link"><a onclick="authTab('register')">Don't have an account? Sign up</a></p>
+      </div>
+      <div class="auth-panel" id="regPanel">
+        <div class="f-row">
+          <div class="form-group"><label>First Name</label><input id="rgFn" placeholder="Juan"></div>
+          <div class="form-group"><label>Last Name</label><input id="rgLn" placeholder="Dela Cruz"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="rgEm" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Password (min. 6 chars)</label><input type="password" id="rgPw" placeholder="••••••••"></div>
+        <button class="btn green" style="width:100%;display:block;padding:13px" onclick="doRegister()">Create Account</button>
+        <p class="auth-link"><a onclick="authTab('login')">Already have an account? Log in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="mountimar-script.js"></script>
+</body>
+</html>
